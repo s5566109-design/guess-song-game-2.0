@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猜歌王 2.0</title>
+  <link rel="preconnect" href="https://open.spotify.com" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="bg-orb orb-one"></div>
+      <div class="bg-orb orb-two"></div>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">GUESS SONG KING 2.0</p>
+          <h1>今晚誰是猜歌王？</h1>
+        </div>
+        <div class="round-badge"><span id="trackIndex">0</span>/<span id="trackTotal">10</span></div>
+      </header>
+
+      <section class="game-start">
+        <label for="categorySelect">選擇題庫</label>
+        <select id="categorySelect">
+          <option value="全部">全部歌曲</option>
+          <option value="華語">華語</option>
+          <option value="KPOP">KPOP</option>
+          <option value="西洋">西洋</option>
+          <option value="動漫">動漫</option>
+        </select>
+        <button id="loadPlaylistBtn" class="accent-btn">開始遊戲</button>
+        <p id="statusText" class="status-text">按下開始遊戲</p>
+      </section>
+
+      <div class="vinyl-wrap">
+        <div class="vinyl-disc"><span></span></div>
+        <div class="pulse-ring"></div>
+      </div>
+
+      <section class="player-panel">
+        <p class="hint">先聽音樂，輸入歌名，再揭曉答案</p>
+        <div id="spotifyMount" class="spotify-mount"></div>
+        <div id="coverMask" class="cover-mask">
+          <button id="playBtn" class="primary-btn">▶ 播放這一題</button>
+          <p>歌曲資訊已遮住，避免偷看答案</p>
+        </div>
+      </section>
+
+      <section class="answer-card">
+        <p class="label">ANSWER</p>
+        <h2 id="songTitle">尚未開始</h2>
+        <p id="artistName">請先按開始遊戲</p>
+        <div class="answer-area">
+          <input id="answerInput" type="text" placeholder="請輸入歌名" autocomplete="off" />
+        </div>
+        <div id="scoreBoard">分數：0 / 0</div>
+      </section>
+
+      <div class="actions">
+        <button id="prevBtn" class="ghost-btn">上一題</button>
+        <button id="revealBtn" class="accent-btn">揭曉答案</button>
+        <button id="nextBtn" class="ghost-btn">下一題</button>
+      </div>
+
+      <section class="result-card">
+        <h3>排行榜</h3>
+        <div id="leaderboard">尚無紀錄</div>
+      </section>
+
+      <footer>
+        <button id="resetBtn" class="text-btn">再來一輪</button>
+        <p>Google Sheet 題庫自動同步，每次隨機抽 10 首。</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
